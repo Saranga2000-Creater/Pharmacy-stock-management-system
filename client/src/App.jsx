@@ -1,16 +1,16 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-// Imports the existing Admin Dashboard sidebar.
+// Existing Admin Dashboard sidebar.
 import AdminDashoard from './adminDashoard.jsx';
 
-// Imports the existing Cashier Dashboard sidebar.
+// Existing Cashier Dashboard sidebar.
 import ClientDashoard from './clientDashoard.jsx';
 
-// Imports the Admin Update Inventory page.
+// Admin pages.
 import UpdateInventory from './UpdateInventory.jsx';
-
-// Imports the Admin Selling Prices page.
 import SellingPrices from './SellingPrices.jsx';
+import Settings from './Settings.jsx';
 
 // Main application component.
 function App() {
@@ -18,7 +18,7 @@ function App() {
     <BrowserRouter>
       <Routes>
 
-        {/* Admin Update Inventory page. */}
+        {/* Admin Update Inventory page */}
         <Route
           path="/admin/update"
           element={
@@ -29,7 +29,7 @@ function App() {
           }
         />
 
-        {/* Admin Selling Prices page. */}
+        {/* Admin Selling Prices page */}
         <Route
           path="/admin/selling-prices"
           element={
@@ -40,16 +40,33 @@ function App() {
           }
         />
 
-        {/* Redirects the main URL to Update Inventory. */}
+        {/* Admin Settings page */}
+        <Route
+          path="/admin/settings"
+          element={
+            <>
+              <AdminDashoard />
+              <Settings />
+            </>
+          }
+        />
+
+        {/* Redirect the home page to Update Inventory */}
         <Route
           path="/"
           element={<Navigate to="/admin/update" replace />}
         />
 
-        {/* Cashier dashboard placeholder. */}
+        {/* Cashier dashboard */}
         <Route
           path="/cashier/analyze"
           element={<ClientDashoard />}
+        />
+
+        {/* Redirect unknown URLs */}
+        <Route
+          path="*"
+          element={<Navigate to="/admin/update" replace />}
         />
 
       </Routes>
@@ -57,5 +74,5 @@ function App() {
   );
 }
 
-// Exports the App component.
+// Export the App component.
 export default App;
