@@ -7,7 +7,7 @@ import AdminDashoard from './adminDashoard.jsx';
 // Existing Cashier Dashboard sidebar.
 import ClientDashoard from './clientDashoard.jsx';
 
-// Admin pages.
+// Your completed admin pages.
 import UpdateInventory from './UpdateInventory.jsx';
 import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
@@ -47,6 +47,21 @@ function App() {
             <>
               <AdminDashoard />
               <Settings />
+            </>
+          }
+        />
+
+        {/* Temporary Add Products placeholder.
+            Your teammate can add their page here later. */}
+        <Route
+          path="/admin/add-products"
+          element={
+            <>
+              <AdminDashoard />
+              <main style={{ padding: '30px' }}>
+                <h1>Add Products</h1>
+                <p>This page is under development.</p>
+              </main>
             </>
           }
         />
