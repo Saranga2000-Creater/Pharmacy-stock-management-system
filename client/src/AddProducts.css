@@ -1,0 +1,289 @@
+.add-products-page {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: #f7f7fb;
+  color: #211b45;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.add-products-topbar {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px;
+  border-bottom: 1px solid #e5e2f0;
+  background: #fff;
+}
+
+.add-products-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #615d7a;
+  font-size: 14px;
+}
+
+.add-products-breadcrumb strong {
+  color: #211b45;
+  font-weight: 600;
+}
+
+.add-products-admin-profile {
+  display: flex;
+  min-width: 100px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 24px;
+  background: #f0edff;
+  color: #4936c1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-products-admin-profile span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #5140bd;
+  color: #fff;
+}
+
+.add-products-content {
+  padding: 32px;
+}
+
+.add-products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.add-products-eyebrow {
+  color: #5140bd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.add-products-heading h1 {
+  margin: 8px 0 6px;
+  color: #211b45;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.add-products-heading p,
+.add-products-card-heading p {
+  color: #716d89;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.add-products-sample-button,
+.add-products-primary-button,
+.add-products-secondary-button {
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.add-products-sample-button,
+.add-products-primary-button {
+  border: 1px solid #5140bd;
+  background: #5140bd;
+  color: #fff;
+}
+
+.add-products-sample-button:hover,
+.add-products-primary-button:hover {
+  border-color: #4030a5;
+  background: #4030a5;
+}
+
+.add-products-card {
+  margin-bottom: 16px;
+  padding: 24px;
+  border: 1px solid #e3e0ee;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.add-products-card-heading {
+  margin-bottom: 16px;
+}
+
+.add-products-card-heading h2 {
+  margin: 0 0 4px;
+  color: #211b45;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+
+.add-products-card-heading p {
+  font-size: 13px;
+}
+
+.add-products-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 16px;
+}
+
+.add-products-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #211b45;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.add-products-field input,
+.add-products-field select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e1deed;
+  border-radius: 9px;
+  outline: none;
+  background-color: #fff;
+  color: #211b45;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.add-products-field input::placeholder,
+.add-products-field select:invalid {
+  color: #77738f;
+  opacity: 1;
+}
+
+.add-products-field input:focus,
+.add-products-field select:focus {
+  border-color: #5140bd;
+  box-shadow: 0 0 0 2px rgb(81 64 189 / 12%);
+}
+
+.add-products-field select:has(option:checked[value=""]) {
+  color: #77738f;
+}
+
+.add-products-field-help {
+  color: #716d89;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.add-products-field-error {
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.add-products-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.add-products-medicine-card {
+  padding-top: 26px;
+  padding-bottom: 24px;
+}
+
+.add-products-medicine-card .add-products-card-actions {
+  margin-top: 36px;
+}
+
+.add-products-secondary-button {
+  border: 1px solid #e1deed;
+  background: #fff;
+  color: #4936c1;
+}
+
+.add-products-secondary-button:hover {
+  border-color: #b9b2df;
+  background: #faf9ff;
+}
+
+.add-products-notice {
+  margin: -7px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #e1deed;
+  border-radius: 8px;
+  background: #fff;
+  color: #5140bd;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .add-products-topbar {
+    padding: 0 20px;
+  }
+
+  .add-products-content {
+    padding: 24px 20px;
+  }
+
+  .add-products-heading h1 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 560px) {
+  .add-products-topbar {
+    min-height: 64px;
+    padding: 0 14px;
+  }
+
+  .add-products-breadcrumb {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .add-products-content {
+    padding: 20px 14px;
+  }
+
+  .add-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .add-products-heading h1 {
+    font-size: 32px;
+  }
+
+  .add-products-card {
+    padding: 18px;
+  }
+
+  .add-products-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .add-products-medicine-card .add-products-card-actions {
+    margin-top: 22px;
+  }
+}

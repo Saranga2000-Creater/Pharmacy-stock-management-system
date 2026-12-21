@@ -11,6 +11,7 @@ import ClientDashoard from './clientDashoard.jsx';
 import UpdateInventory from './UpdateInventory.jsx';
 import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
+import AddProducts from './AddProducts.jsx';
 
 // Main application component.
 function App() {
@@ -51,17 +52,13 @@ function App() {
           }
         />
 
-        {/* Temporary Add Products placeholder.
-            Your teammate can add their page here later. */}
+        {/* Admin Add Products page */}
         <Route
           path="/admin/add-products"
           element={
             <>
               <AdminDashoard />
-              <main style={{ padding: '30px' }}>
-                <h1>Add Products</h1>
-                <p>This page is under development.</p>
-              </main>
+              <AddProducts />
             </>
           }
         />
