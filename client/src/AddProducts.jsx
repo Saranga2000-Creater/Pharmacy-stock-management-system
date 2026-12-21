@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import './AddProducts.css'
 
 const CATEGORIES_API = 'http://localhost:8080/api/inventory/categories'
+const SUPPLIERS_API = 'http://localhost:8080/api/suppliers'
+const MEDICINES_API = 'http://localhost:8080/api/medicines'
 
 const emptySupplier = {
   name: '',
@@ -13,9 +15,17 @@ const emptySupplier = {
 const emptyMedicine = {
   supplierId: '',
   name: '',
+  sku: '',
+  barcode: '',
+  genericName: '',
+  dosageForm: '',
+  strength: '',
+  manufacturer: '',
   categoryId: '',
   baseUnit: '',
   reorderPoint: '',
+  requiresPrescription: false,
+  isActive: true,
 }
 
 function AddProducts() {
@@ -50,59 +60,102 @@ function AddProducts() {
 
     loadCategories()
 
+    async function loadSuppliers() {
+      try {
+        const response = await fetch(SUPPLIERS_API)
+        if (!response.ok) {
+          throw new Error('Unable to load suppliers.')
+        }
+
+        const data = await response.json()
+        if (isActive) {
+          setSuppliers(data)
+        }
+      } catch (error) {
+        if (isActive) {
+          setNotice(error.message)
+        }
+      }
+    }
+
+    loadSuppliers()
+
     return () => {
       isActive = false
     }
   }, [])
 
-  function handleSupplierSubmit(event) {
+  async function handleSupplierSubmit(event) {
     event.preventDefault()
-    const supplier = {
-      ...supplierForm,
-      id: `${Date.now()}`,
+
+    try {
+      const response = await fetch(SUPPLIERS_API, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(supplierForm),
+      })
+
+      if (!response.ok) {
+        throw new Error(await response.text())
+      }
+
+      const supplier = await response.json()
+      setSuppliers((previous) =>
+        previous.some((item) => item.id === supplier.id)
+          ? previous
+          : [...previous, supplier]
+      )
+      setMedicineForm((previous) => ({
+        ...previous,
+        supplierId: supplier.id,
+      }))
+      setSupplierForm(emptySupplier)
+      setNotice('Supplier saved successfully.')
+    } catch (error) {
+      setNotice(error.message || 'Unable to save supplier.')
     }
-    setSuppliers((previous) => [...previous, supplier])
-    setMedicineForm((previous) => ({
-      ...previous,
-      supplierId: supplier.id,
-    }))
-    setSupplierForm(emptySupplier)
-    setNotice('Supplier added for this session.')
   }
 
-  function handleMedicineSubmit(event) {
+  async function handleMedicineSubmit(event) {
     event.preventDefault()
-    setNotice('Medicine creation is not connected to the inventory API yet.')
-  }
 
-  function handleSampleSetup() {
-    const sampleSupplier = {
-      id: 'sample-supplier',
-      name: 'Wellness Medical Supplies',
-      address: '24 Main Street, Colombo',
-      email: 'orders@wellness.example',
-      contactNumber: '+94 11 234 5678',
+    try {
+      const response = await fetch(MEDICINES_API, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          supplierId: Number(medicineForm.supplierId),
+          categoryId: medicineForm.categoryId
+            ? Number(medicineForm.categoryId)
+            : null,
+          name: medicineForm.name,
+          sku: medicineForm.sku,
+          barcode: medicineForm.barcode,
+          genericName: medicineForm.genericName,
+          dosageForm: medicineForm.dosageForm,
+          strength: medicineForm.strength,
+          manufacturer: medicineForm.manufacturer,
+          unit: medicineForm.baseUnit,
+          reorderLevel: Number(medicineForm.reorderPoint || 0),
+          requiresPrescription: medicineForm.requiresPrescription,
+          isActive: medicineForm.isActive,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error(await response.text())
+      }
+
+      await response.json()
+      setMedicineForm(emptyMedicine)
+      setNotice('Medicine and supplier mapping saved successfully.')
+    } catch (error) {
+      setNotice(error.message || 'Unable to save medicine.')
     }
-
-    setSuppliers((previous) =>
-      previous.some((supplier) => supplier.id === sampleSupplier.id)
-        ? previous
-        : [...previous, sampleSupplier]
-    )
-    setSupplierForm({
-      name: sampleSupplier.name,
-      address: sampleSupplier.address,
-      email: sampleSupplier.email,
-      contactNumber: sampleSupplier.contactNumber,
-    })
-    setMedicineForm({
-      supplierId: sampleSupplier.id,
-      name: 'Paracetamol 500 mg',
-      categoryId: '',
-      baseUnit: 'Tablet',
-      reorderPoint: '20',
-    })
-    setNotice('Sample supplier and medicine details are ready to edit.')
   }
 
   return (
@@ -130,13 +183,6 @@ function AddProducts() {
               Supply.
             </p>
           </div>
-          <button
-            type="button"
-            className="add-products-sample-button"
-            onClick={handleSampleSetup}
-          >
-            Try sample setup
-          </button>
         </div>
 
         {notice && (
@@ -272,6 +318,97 @@ function AddProducts() {
               </label>
 
               <label className="add-products-field">
+                SKU
+                <input
+                  type="text"
+                  placeholder="Enter a unique SKU"
+                  value={medicineForm.sku}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      sku: event.target.value,
+                    }))
+                  }
+                  required
+                />
+              </label>
+
+              <label className="add-products-field">
+                Barcode (optional)
+                <input
+                  type="text"
+                  placeholder="Enter barcode"
+                  value={medicineForm.barcode}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      barcode: event.target.value,
+                    }))
+                  }
+                />
+              </label>
+
+              <label className="add-products-field">
+                Generic name (optional)
+                <input
+                  type="text"
+                  placeholder="Enter generic name"
+                  value={medicineForm.genericName}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      genericName: event.target.value,
+                    }))
+                  }
+                />
+              </label>
+
+              <label className="add-products-field">
+                Dosage form (optional)
+                <input
+                  type="text"
+                  placeholder="e.g. Tablet or Syrup"
+                  value={medicineForm.dosageForm}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      dosageForm: event.target.value,
+                    }))
+                  }
+                />
+              </label>
+
+              <label className="add-products-field">
+                Strength (optional)
+                <input
+                  type="text"
+                  placeholder="e.g. 500 mg"
+                  value={medicineForm.strength}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      strength: event.target.value,
+                    }))
+                  }
+                />
+              </label>
+
+              <label className="add-products-field">
+                Manufacturer (optional)
+                <input
+                  type="text"
+                  placeholder="Enter manufacturer"
+                  value={medicineForm.manufacturer}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      manufacturer: event.target.value,
+                    }))
+                  }
+                />
+              </label>
+
+              <label className="add-products-field">
                 Category
                 <select
                   value={medicineForm.categoryId}
@@ -338,6 +475,40 @@ function AddProducts() {
                 <span className="add-products-field-help">
                   Low-stock threshold in base units.
                 </span>
+              </label>
+
+              <label className="add-products-field">
+                Requires prescription
+                <select
+                  value={String(medicineForm.requiresPrescription)}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      requiresPrescription: event.target.value === 'true',
+                    }))
+                  }
+                  required
+                >
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </label>
+
+              <label className="add-products-field">
+                Active status
+                <select
+                  value={String(medicineForm.isActive)}
+                  onChange={(event) =>
+                    setMedicineForm((previous) => ({
+                      ...previous,
+                      isActive: event.target.value === 'true',
+                    }))
+                  }
+                  required
+                >
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
               </label>
             </div>
 

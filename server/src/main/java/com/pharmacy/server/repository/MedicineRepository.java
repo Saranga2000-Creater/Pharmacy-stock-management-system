@@ -13,6 +13,10 @@ import java.util.List;
 // Allows database operations for Medicine records.
 public interface MedicineRepository extends JpaRepository<Medicine, Long> {
 
+    boolean existsBySku(String sku);
+
+    boolean existsByBarcode(String barcode);
+
     // Searches medicines by name, ignoring uppercase and lowercase differences.
     List<Medicine> findByNameContainingIgnoreCase(String name);
 
