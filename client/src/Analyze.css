@@ -1,0 +1,80 @@
+/* Main Analyze page */
+.analyze-page {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  background: #f7f7fb;
+  color: #211b45;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Top navigation bar */
+.analyze-topbar {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e2f0;
+}
+
+.analyze-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #615d7a;
+  font-size: 14px;
+}
+
+.analyze-breadcrumb strong {
+  color: #211b45;
+  font-weight: 600;
+}
+
+/* Cashier profile pill */
+.analyze-cashier-profile {
+  display: flex;
+  min-width: 108px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: #eeeaff;
+  color: #4936c1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.analyze-cashier-profile span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #5140bd;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Empty content area */
+.analyze-content {
+  flex: 1;
+  padding: 32px;
+}
+
+@media (max-width: 640px) {
+  .analyze-topbar {
+    padding: 0 16px;
+  }
+
+  .analyze-content {
+    padding: 20px 16px;
+  }
+}
