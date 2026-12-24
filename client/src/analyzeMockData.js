@@ -37,3 +37,59 @@ export const dailySalesData = [
   { day: 'Wed', revenue: 6150 },
   { day: 'Thu', revenue: 5300 },
 ];
+
+export const lowStockItems = [
+  { id: 'iron-65', name: 'Iron 65 mg', quantityLeft: 4 },
+  { id: 'tukol-syrup', name: 'Tukol Cough Syrup', quantityLeft: 5 },
+  { id: 'band-aid-antiseptic', name: 'Band-Aid Antiseptic', quantityLeft: 6 },
+];
+
+export const recentSupplierOrders = [
+  {
+    id: 'po-2048',
+    orderNumber: '#PO-2048',
+    supplier: 'Ceylon Med Supplies',
+    status: 'Delivery confirmed',
+    amount: 'Rs. 8,500.00',
+  },
+  {
+    id: 'po-2047',
+    orderNumber: '#PO-2047',
+    supplier: 'Union Health Distribution',
+    status: 'Awaiting delivery',
+    amount: 'Rs. 12,400.00',
+  },
+];
+
+export const expiringBatches = [
+  {
+    id: 'exp-1',
+    medicineName: 'Amoxicillin 500 mg',
+    batchNumber: 'B-1042',
+    daysLeft: -3,
+  },
+  {
+    id: 'exp-2',
+    medicineName: 'Cetirizine 10 mg',
+    batchNumber: 'B-1089',
+    daysLeft: 12,
+  },
+  {
+    id: 'exp-3',
+    medicineName: 'Paracetamol 500 mg',
+    batchNumber: 'B-1104',
+    daysLeft: 26,
+  },
+  {
+    id: 'exp-4',
+    medicineName: 'Salbutamol Inhaler',
+    batchNumber: 'B-1156',
+    daysLeft: 45,
+  },
+  {
+    id: 'exp-5',
+    medicineName: 'Omeprazole 20 mg',
+    batchNumber: 'B-1198',
+    daysLeft: 78,
+  },
+];

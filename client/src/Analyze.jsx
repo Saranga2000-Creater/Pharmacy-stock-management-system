@@ -1,7 +1,16 @@
 import './Analyze.css';
 import StatCard from './StatCard.jsx';
 import SalesBarChart from './SalesBarChart.jsx';
-import { analyzeStats, dailySalesData } from './analyzeMockData.js';
+import LowStockWatchlist from './LowStockWatchlist.jsx';
+import ExpiringSoon from './ExpiringSoon.jsx';
+import RecentSupplierOrders from './RecentSupplierOrders.jsx';
+import {
+  analyzeStats,
+  dailySalesData,
+  lowStockItems,
+  expiringBatches,
+  recentSupplierOrders,
+} from './analyzeMockData.js';
 
 function Analyze() {
   return (
@@ -63,13 +72,36 @@ function Analyze() {
 
         <section
           className="analyze-charts-section"
-          aria-label="Sales analytics"
+          aria-label="Sales analytics and inventory alerts"
         >
           <SalesBarChart
             title="Sales by day"
             subtitle="Revenue in rupees"
             rangeLabel="Last 7 days"
             data={dailySalesData}
+          />
+          <div className="analyze-side-column">
+            <LowStockWatchlist
+              title="Low-stock watchlist"
+              subtitle="Ask an admin to review these low-stock items."
+              items={lowStockItems}
+            />
+            <ExpiringSoon
+              title="Expiring soon"
+              caption="Sell these first."
+              batches={expiringBatches}
+              maxItems={5}
+            />
+          </div>
+        </section>
+
+        <section
+          className="analyze-orders-section"
+          aria-label="Recent supplier orders"
+        >
+          <RecentSupplierOrders
+            title="Recent supplier orders"
+            orders={recentSupplierOrders}
           />
         </section>
       </section>
