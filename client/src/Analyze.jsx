@@ -1,6 +1,7 @@
 import './Analyze.css';
 import StatCard from './StatCard.jsx';
-import { analyzeStats } from './analyzeMockData.js';
+import SalesBarChart from './SalesBarChart.jsx';
+import { analyzeStats, dailySalesData } from './analyzeMockData.js';
 
 function Analyze() {
   return (
@@ -58,6 +59,18 @@ function Analyze() {
               subtitle={subtitle}
             />
           ))}
+        </section>
+
+        <section
+          className="analyze-charts-section"
+          aria-label="Sales analytics"
+        >
+          <SalesBarChart
+            title="Sales by day"
+            subtitle="Revenue in rupees"
+            rangeLabel="Last 7 days"
+            data={dailySalesData}
+          />
         </section>
       </section>
     </main>

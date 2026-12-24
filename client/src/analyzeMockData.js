@@ -27,3 +27,13 @@ export const analyzeStats = [
     subtitle: 'Awaiting delivery',
   },
 ];
+
+export const dailySalesData = [
+  { day: 'Fri', revenue: 3200 },
+  { day: 'Sat', revenue: 4900 },
+  { day: 'Sun', revenue: 2800 },
+  { day: 'Mon', revenue: 5400 },
+  { day: 'Tue', revenue: 4700 },
+  { day: 'Wed', revenue: 6150 },
+  { day: 'Thu', revenue: 5300 },
+];
