@@ -1,3 +1,4 @@
+import './AnalyzeStates.css';
 import './RecentSupplierOrders.css';
 
 function getStatusClass(status) {
@@ -15,15 +16,44 @@ function getStatusClass(status) {
 function RecentSupplierOrders({
   title = 'Recent supplier orders',
   orders = [],
+  loading = false,
+  error = '',
+  onRetry,
 }) {
   return (
-    <article className="supplier-orders-card">
+    <article className="supplier-orders-card" aria-busy={loading}>
       <div className="supplier-orders-card__header">
         <h2 className="supplier-orders-card__title">{title}</h2>
       </div>
 
-      {orders.length === 0 ? (
-        <p className="supplier-orders-card__empty">No recent supplier orders.</p>
+      {loading ? (
+        <ul
+          className="supplier-orders-card__list"
+          aria-label="Loading recent supplier orders"
+        >
+          {[0, 1].map((index) => (
+            <li key={index} className="supplier-orders-card__row">
+              <span className="analyze-skeleton supplier-orders-card__skeleton-info" />
+              <span className="analyze-skeleton analyze-skeleton--pill supplier-orders-card__skeleton-status" />
+              <span className="analyze-skeleton supplier-orders-card__skeleton-amount" />
+            </li>
+          ))}
+        </ul>
+      ) : error ? (
+        <div className="analyze-card-error" role="alert">
+          <p className="analyze-card-error__message">{error}</p>
+          {onRetry && (
+            <button
+              type="button"
+              className="analyze-card-retry-button"
+              onClick={onRetry}
+            >
+              Retry
+            </button>
+          )}
+        </div>
+      ) : orders.length === 0 ? (
+        <p className="analyze-card-empty">No recent supplier orders.</p>
       ) : (
         <ul className="supplier-orders-card__list">
           {orders.map((order) => (
@@ -32,7 +62,10 @@ function RecentSupplierOrders({
                 <span className="supplier-orders-card__number">
                   {order.orderNumber}
                 </span>
-                <span className="supplier-orders-card__separator" aria-hidden="true">
+                <span
+                  className="supplier-orders-card__separator"
+                  aria-hidden="true"
+                >
                   ·
                 </span>
                 <span className="supplier-orders-card__supplier">

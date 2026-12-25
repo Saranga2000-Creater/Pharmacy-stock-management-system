@@ -5,7 +5,7 @@
   border: 1px solid #e5e2f0;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 2px 6px rgba(33, 27, 69, 0.03);
+  box-shadow: 0 2px 8px rgba(33, 26, 69, 0.04);
 }
 
 .watchlist-card__header {
@@ -14,7 +14,7 @@
 
 .watchlist-card__title {
   margin: 0 0 4px;
-  color: #211b45;
+  color: #211a45;
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -40,16 +40,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 0;
-  border-top: 1px solid #efedf6;
-}
-
-.watchlist-card__row:first-child {
+  padding: 14px 0;
   border-top: 1px solid #efedf6;
 }
 
 .watchlist-card__name {
-  color: #211b45;
+  color: #211a45;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
@@ -59,11 +55,22 @@
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #fff3dc;
-  color: #a85b00;
+  background: #ffedd5;
+  color: #c2410c;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
+}
+
+.watchlist-card__skeleton-name {
+  width: 58%;
+  height: 14px;
+}
+
+.watchlist-card__skeleton-badge {
+  width: 54px;
+  height: 22px;
 }
 
 .watchlist-card__empty {

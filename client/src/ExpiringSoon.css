@@ -5,7 +5,7 @@
   border: 1px solid #e5e2f0;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 2px 6px rgba(33, 27, 69, 0.03);
+  box-shadow: 0 2px 8px rgba(33, 26, 69, 0.04);
 }
 
 .expiring-card__header {
@@ -14,7 +14,7 @@
 
 .expiring-card__title {
   margin: 0 0 4px;
-  color: #211b45;
+  color: #211a45;
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -52,16 +52,16 @@
 }
 
 .expiring-card__name {
-  color: #211b45;
+  color: #211a45;
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .expiring-card__batch {
   color: #7a7591;
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .expiring-card__badge {
@@ -91,7 +91,27 @@
 
 .expiring-card__badge.is-upcoming {
   background: #f1f0f5;
-  color: #5f5a78;
+  color: #66617e;
+}
+
+.expiring-card__skeleton-info {
+  flex: 1;
+  gap: 6px;
+}
+
+.expiring-card__skeleton-name {
+  width: 62%;
+  height: 14px;
+}
+
+.expiring-card__skeleton-batch {
+  width: 38%;
+  height: 12px;
+}
+
+.expiring-card__skeleton-badge {
+  width: 78px;
+  height: 22px;
 }
 
 .expiring-card__empty {

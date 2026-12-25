@@ -1,0 +1,86 @@
+/* Shared skeleton, empty, and error states for Analyze cards */
+@keyframes analyze-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.analyze-skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f0eef7 25%, #e5e1f2 50%, #f0eef7 75%);
+  background-size: 200% 100%;
+  animation: analyze-shimmer 1.4s ease-in-out infinite;
+}
+
+.analyze-skeleton--pill {
+  border-radius: 999px;
+}
+
+.analyze-card-error {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.analyze-card-error__message {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.analyze-card-retry-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid #ddd9ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(33, 26, 69, 0.04);
+  color: #211a45;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.analyze-card-retry-button:hover {
+  background: #f5f3ff;
+  border-color: #c8c1e4;
+}
+
+.analyze-card-retry-button:focus-visible {
+  outline: 2px solid #5140bd;
+  outline-offset: 2px;
+}
+
+.analyze-card-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px 0 8px;
+  color: #7a7591;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analyze-skeleton {
+    animation: none;
+  }
+}
