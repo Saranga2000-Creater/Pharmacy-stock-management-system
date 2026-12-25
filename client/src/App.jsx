@@ -13,6 +13,9 @@ import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
 import AddProducts from './AddProducts.jsx';
 
+// Cashier pages.
+import Analyze from './Analyze.jsx';
+
 // Main application component.
 function App() {
   return (
@@ -69,10 +72,15 @@ function App() {
           element={<Navigate to="/admin/update" replace />}
         />
 
-        {/* Cashier dashboard */}
+        {/* Cashier Analyze page */}
         <Route
           path="/cashier/analyze"
-          element={<ClientDashoard />}
+          element={
+            <>
+              <ClientDashoard />
+              <Analyze />
+            </>
+          }
         />
 
         {/* Redirect unknown URLs */}

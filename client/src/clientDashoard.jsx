@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import './clientDashoard.css'
 
@@ -62,65 +63,114 @@ const navigationItems = [
 ]
 
 function ClientDashoard() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  function handleToggleMenu() {
+    setIsMenuOpen((previous) => !previous)
+  }
+
+  function handleCloseMenu() {
+    setIsMenuOpen(false)
+  }
+
   return (
-    <aside className="cashier-sidebar" aria-label="Cashier navigation">
-      <NavLink
-        className="cashier-sidebar__brand"
-        to="/cashier/catalog"
-        aria-label="PharmaCare home"
-      >
-        <span className="cashier-sidebar__brand-mark" aria-hidden="true">
-          +
-        </span>
-        <span className="cashier-sidebar__brand-name">
-          PharmaCare
-          <span className="cashier-sidebar__brand-caption">PHARMACY</span>
-        </span>
-      </NavLink>
-
-      <nav className="cashier-sidebar__navigation">
-        <p className="cashier-sidebar__section-label">Cashier workspace</p>
-        {navigationItems.map(({ id, label, to, icon }) => (
-          <NavLink
-            className={({ isActive }) =>
-              `cashier-sidebar__link${isActive ? ' is-active' : ''}`
-            }
-            to={to}
-            key={id}
-          >
-            <svg
-              className="cashier-sidebar__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              {icon}
-            </svg>
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </nav>
-
-      <NavLink className="cashier-sidebar__sign-out" to="/logout">
-        <svg
-          className="cashier-sidebar__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+    <aside
+      className={`cashier-sidebar${isMenuOpen ? ' is-open' : ''}`}
+      aria-label="Cashier navigation"
+    >
+      <div className="cashier-sidebar__top">
+        <NavLink
+          className="cashier-sidebar__brand"
+          to="/cashier/catalog"
+          aria-label="PharmaCare home"
+          onClick={handleCloseMenu}
         >
-          <path d="M10 17l5-5-5-5M15 12H3" />
-          <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
-        </svg>
-        <span>Sign out</span>
-      </NavLink>
+          <span className="cashier-sidebar__brand-mark" aria-hidden="true">
+            +
+          </span>
+          <span className="cashier-sidebar__brand-name">
+            PharmaCare
+            <span className="cashier-sidebar__brand-caption">PHARMACY</span>
+          </span>
+        </NavLink>
+
+        <button
+          type="button"
+          className="cashier-sidebar__toggle"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="cashier-sidebar-menu"
+          onClick={handleToggleMenu}
+        >
+          <svg
+            className="cashier-sidebar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {isMenuOpen ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      <div id="cashier-sidebar-menu" className="cashier-sidebar__menu">
+        <nav className="cashier-sidebar__navigation">
+          <p className="cashier-sidebar__section-label">Cashier workspace</p>
+          {navigationItems.map(({ id, label, to, icon }) => (
+            <NavLink
+              className={({ isActive }) =>
+                `cashier-sidebar__link${isActive ? ' is-active' : ''}`
+              }
+              to={to}
+              key={id}
+              onClick={handleCloseMenu}
+            >
+              <svg
+                className="cashier-sidebar__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {icon}
+              </svg>
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <NavLink
+          className="cashier-sidebar__sign-out"
+          to="/logout"
+          onClick={handleCloseMenu}
+        >
+          <svg
+            className="cashier-sidebar__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17l5-5-5-5M15 12H3" />
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+          </svg>
+          <span>Sign out</span>
+        </NavLink>
+      </div>
     </aside>
   )
 }

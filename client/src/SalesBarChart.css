@@ -1,0 +1,239 @@
+.sales-chart-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e2f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(33, 26, 69, 0.04);
+}
+
+.sales-chart-card__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sales-chart-card__title {
+  margin: 0 0 4px;
+  color: #211a45;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.sales-chart-card__subtitle {
+  margin: 0;
+  color: #7a7591;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sales-chart-card__range-control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 38px;
+  align-items: center;
+  border: 1px solid #ddd9ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(33, 26, 69, 0.04);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sales-chart-card__range-control:hover {
+  background: #f5f3ff;
+  border-color: #c8c1e4;
+}
+
+.sales-chart-card__range-control:focus-within {
+  outline: 2px solid #5140bd;
+  outline-offset: 2px;
+}
+
+.sales-chart-card__calendar-icon {
+  position: absolute;
+  left: 12px;
+  width: 15px;
+  height: 15px;
+  color: #5140bd;
+  pointer-events: none;
+}
+
+.sales-chart-card__chevron-icon {
+  position: absolute;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  color: #66617e;
+  pointer-events: none;
+}
+
+.sales-chart-card__range-select {
+  appearance: none;
+  min-height: 36px;
+  padding: 0 32px 0 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #211a45;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sales-chart-card__range-select:focus {
+  outline: none;
+}
+
+.sales-chart-card__chart-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 280px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sales-chart-card__chart-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  min-width: 520px;
+}
+
+.sales-chart-card__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sales-chart-card__gridline {
+  stroke: #efedf6;
+  stroke-width: 1;
+}
+
+.sales-chart-card__baseline {
+  stroke: #e5e2f0;
+  stroke-width: 1;
+}
+
+.sales-chart-card__axis-label {
+  fill: #7a7591;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sales-chart-card__bar {
+  fill: #c4b8f7;
+  transition: opacity 140ms ease;
+}
+
+.sales-chart-card__bar.is-peak {
+  fill: #5140bd;
+}
+
+.sales-chart-card__bar-group:hover .sales-chart-card__bar {
+  opacity: 0.85;
+}
+
+.sales-chart-card__value-label {
+  fill: #6758c9;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sales-chart-card__value-label.is-peak {
+  fill: #3e2f9c;
+  font-weight: 700;
+}
+
+.sales-chart-card__day-label {
+  fill: #66617e;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sales-chart-card__empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px 0 8px;
+  color: #7a7591;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sales-chart-card__skeleton {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 16px;
+  min-height: 280px;
+  padding: 20px 12px 10px;
+}
+
+.sales-chart-card__skeleton-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 100%;
+  max-width: 64px;
+}
+
+.sales-chart-card__skeleton-bar {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+}
+
+.sales-chart-card__skeleton-day {
+  width: 28px;
+  height: 10px;
+}
+
+@media (max-width: 1024px) {
+  .sales-chart-card__chart-wrap,
+  .sales-chart-card__skeleton {
+    flex: none;
+    height: 320px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sales-chart-card {
+    padding: 18px 16px;
+  }
+
+  .sales-chart-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sales-chart-card__chart-wrap,
+  .sales-chart-card__skeleton {
+    height: 260px;
+  }
+}

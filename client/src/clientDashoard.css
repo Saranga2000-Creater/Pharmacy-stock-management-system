@@ -16,8 +16,16 @@
   text-decoration: none;
 }
 
+.cashier-sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .cashier-sidebar__brand {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 12px;
   min-height: 48px;
@@ -25,6 +33,36 @@
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(211, 206, 228, 0.18);
   color: #fff !important;
+}
+
+.cashier-sidebar__toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(211, 206, 228, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.cashier-sidebar__toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cashier-sidebar__toggle:focus-visible {
+  outline: 2px solid #a4ead8;
+  outline-offset: 2px;
+}
+
+.cashier-sidebar__menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .cashier-sidebar__brand-mark {
@@ -133,14 +171,43 @@
   border-radius: 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
+  #root:has(.cashier-sidebar) {
+    flex-direction: column;
+  }
+
   .cashier-sidebar {
-    flex-basis: 100%;
+    flex: none;
     min-height: auto;
     width: 100%;
+    padding: 12px 16px;
+  }
+
+  .cashier-sidebar__brand {
+    min-height: 40px;
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .cashier-sidebar__toggle {
+    display: inline-flex;
+  }
+
+  .cashier-sidebar__menu {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(211, 206, 228, 0.18);
+  }
+
+  .cashier-sidebar.is-open .cashier-sidebar__menu {
+    display: flex;
   }
 
   .cashier-sidebar__sign-out {
-    margin-top: 20px;
+    min-height: 48px;
+    margin-top: 12px;
+    padding-top: 8px;
   }
 }
