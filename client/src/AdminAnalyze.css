@@ -1,0 +1,61 @@
+/* Admin Analyze layout overrides */
+.admin-analyze-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-analyze-actions .sales-chart-card__range-control {
+  min-height: 40px;
+}
+
+.admin-analyze-actions .sales-chart-card__range-select {
+  min-height: 38px;
+}
+
+.admin-analyze-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-analyze-chart-section {
+  margin-top: 20px;
+}
+
+.admin-analyze-chart-section .sales-chart-card__chart-wrap {
+  flex: none;
+  height: 340px;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .admin-analyze-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-analyze-chart-section .sales-chart-card__chart-wrap {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-analyze-actions {
+    width: 100%;
+  }
+
+  .admin-analyze-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-analyze-chart-section {
+    margin-top: 16px;
+  }
+
+  .admin-analyze-chart-section .sales-chart-card__chart-wrap {
+    height: 260px;
+  }
+}
