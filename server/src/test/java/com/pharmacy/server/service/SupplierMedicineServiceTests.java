@@ -12,6 +12,7 @@ import com.pharmacy.server.repository.SuppliersRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -24,6 +25,36 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class SupplierMedicineServiceTests {
+
+    @Test
+    void returnsMedicineSupplierNamesFromSupplierProductMappings() {
+        MedicineRepository medicineRepository = mock(MedicineRepository.class);
+        SuppliersRepository suppliersRepository = mock(SuppliersRepository.class);
+        CategoryRepository categoryRepository = mock(CategoryRepository.class);
+        SupplierProductRepository mappingRepository =
+                mock(SupplierProductRepository.class);
+
+        Medicine medicine = mock(Medicine.class);
+        when(medicine.getId()).thenReturn(7L);
+        when(medicineRepository.findAll()).thenReturn(List.of(medicine));
+        when(mappingRepository.findMedicineSupplierNames()).thenReturn(List.of(
+                new Object[] {7L, "City Pharmacy Wholesale"},
+                new Object[] {7L, "Northstar Supplies"}
+        ));
+
+        MedicineService service = new MedicineService(
+                medicineRepository,
+                suppliersRepository,
+                categoryRepository,
+                mappingRepository
+        );
+
+        service.getAllMedicines();
+
+        verify(medicine).setSupplierNames(
+                List.of("City Pharmacy Wholesale", "Northstar Supplies")
+        );
+    }
 
     @Test
     void savesSupplier() {

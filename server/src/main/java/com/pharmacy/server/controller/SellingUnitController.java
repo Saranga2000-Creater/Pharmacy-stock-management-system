@@ -4,9 +4,12 @@ package com.pharmacy.server.controller;
 import com.pharmacy.server.entity.SellingUnit;
 
 // Imports the SellingUnit service.
+import com.pharmacy.server.service.SellingUnitConflictException;
 import com.pharmacy.server.service.SellingUnitService;
 
 // Imports Spring HTTP response functionality.
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 // Imports Spring REST API annotations.
@@ -15,6 +18,10 @@ import org.springframework.web.bind.annotation.*;
 // Imports Java List.
 import java.util.List;
 
+/**
+ * Exposes the API for listing, creating, and updating medicine selling types
+ * and their prices.
+ */
 // Allows the React frontend to access this controller.
 @CrossOrigin(origins = "http://localhost:5173")
 
@@ -33,7 +40,7 @@ public class SellingUnitController {
         this.sellingUnitService = sellingUnitService;
     }
 
-    // Gets all active selling units for a selected medicine.
+    // Returns active selling types and prices for the medicine.
     @GetMapping("/{medicineId}")
     public ResponseEntity<List<SellingUnit>> getSellingUnits(
             @PathVariable Long medicineId) {
@@ -44,15 +51,47 @@ public class SellingUnitController {
         return ResponseEntity.ok(sellingUnits);
     }
 
-    // Saves a new selling unit or updates an existing unit.
+    // Creates a selling type; duplicate labels for this medicine return 409.
     @PostMapping("/{medicineId}")
-    public ResponseEntity<SellingUnit> saveSellingUnit(
+    public ResponseEntity<?> createSellingUnit(
             @PathVariable Long medicineId,
             @RequestBody SellingUnit sellingUnit) {
+        try {
+            SellingUnit savedUnit =
+                    sellingUnitService.createSellingUnit(medicineId, sellingUnit);
+            return ResponseEntity.status(HttpStatus.CREATED).body(savedUnit);
+        } catch (SellingUnitConflictException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(error.getMessage());
+        } catch (IllegalArgumentException error) {
+            return ResponseEntity.badRequest().body(error.getMessage());
+        } catch (DataIntegrityViolationException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("A selling type with this name already exists for this medicine.");
+        }
+    }
 
-        SellingUnit savedUnit =
-                sellingUnitService.saveSellingUnit(medicineId, sellingUnit);
-
-        return ResponseEntity.ok(savedUnit);
+    // Updates the identified selling type without creating a duplicate record.
+    @PutMapping("/{medicineId}/{sellingUnitId}")
+    public ResponseEntity<?> updateSellingUnit(
+            @PathVariable Long medicineId,
+            @PathVariable Long sellingUnitId,
+            @RequestBody SellingUnit sellingUnit) {
+        try {
+            SellingUnit updatedUnit = sellingUnitService.updateSellingUnit(
+                    medicineId,
+                    sellingUnitId,
+                    sellingUnit
+            );
+            return ResponseEntity.ok(updatedUnit);
+        } catch (SellingUnitConflictException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(error.getMessage());
+        } catch (IllegalArgumentException error) {
+            return ResponseEntity.badRequest().body(error.getMessage());
+        } catch (DataIntegrityViolationException error) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("A selling type with this name already exists for this medicine.");
+        }
     }
 }

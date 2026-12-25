@@ -12,9 +12,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 // Imports Java date and time support for database timestamps.
 import java.time.LocalDateTime;
+import java.util.List;
 
 // Marks this class as a database entity.
 @Entity
@@ -78,6 +80,9 @@ public class Medicine {
     @ManyToOne
     @JoinColumn(name = "category_id")
     private Category category;
+
+    @Transient
+    private List<String> supplierNames = List.of();
 
     // Stores when the medicine record was created.
     @Column(name = "created_at", nullable = false)
@@ -228,6 +233,14 @@ public class Medicine {
     // Updates the medicine category.
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    public List<String> getSupplierNames() {
+        return supplierNames;
+    }
+
+    public void setSupplierNames(List<String> supplierNames) {
+        this.supplierNames = supplierNames;
     }
 
     // Returns the creation timestamp.

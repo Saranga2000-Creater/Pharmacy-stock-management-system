@@ -12,6 +12,11 @@ import com.pharmacy.server.repository.SuppliersRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @Service
 public class MedicineService {
 
@@ -29,6 +34,31 @@ public class MedicineService {
         this.suppliersRepository = suppliersRepository;
         this.categoryRepository = categoryRepository;
         this.supplierProductRepository = supplierProductRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Medicine> getAllMedicines() {
+        List<Medicine> medicines = medicineRepository.findAll();
+        Map<Long, List<String>> supplierNamesByMedicine = new HashMap<>();
+
+        for (Object[] row : supplierProductRepository.findMedicineSupplierNames()) {
+            Long medicineId = (Long) row[0];
+            String supplierName = (String) row[1];
+            supplierNamesByMedicine
+                    .computeIfAbsent(medicineId, ignored -> new ArrayList<>())
+                    .add(supplierName);
+        }
+
+        for (Medicine medicine : medicines) {
+            medicine.setSupplierNames(
+                    supplierNamesByMedicine.getOrDefault(
+                            medicine.getId(),
+                            List.of()
+                    )
+            );
+        }
+
+        return medicines;
     }
 
     @Transactional

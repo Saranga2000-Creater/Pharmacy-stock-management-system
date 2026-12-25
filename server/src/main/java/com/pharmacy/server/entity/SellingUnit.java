@@ -16,10 +16,14 @@ import jakarta.persistence.UniqueConstraint;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * Stores one medicine's price and base-unit conversion for a sellable type,
+ * such as a pill, card, or box.
+ */
 // Marks this class as a database entity.
 @Entity
 
-// Creates a unique selling unit name for each medicine.
+// Prevents the same selling-type label from being stored twice for one medicine.
 @Table(
     name = "selling_units",
     uniqueConstraints = {
