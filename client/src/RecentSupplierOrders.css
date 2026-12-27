@@ -12,6 +12,47 @@
   margin-bottom: 16px;
 }
 
+.supplier-orders-card__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.supplier-orders-card__filter {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #ddd9ea;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #66617e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.supplier-orders-card__filter:hover {
+  background: #f5f3ff;
+  border-color: #c8c1e4;
+  color: #211a45;
+}
+
+.supplier-orders-card__filter.is-active {
+  background: #5140bd;
+  border-color: #5140bd;
+  color: #ffffff;
+}
+
+.supplier-orders-card__filter:focus-visible {
+  outline: 2px solid #5140bd;
+  outline-offset: 2px;
+}
+
 .supplier-orders-card__title {
   margin: 0;
   color: #211a45;
@@ -60,8 +101,15 @@
   font-weight: 600;
 }
 
-.supplier-orders-card__status {
+.supplier-orders-card__statuses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   justify-self: start;
+}
+
+.supplier-orders-card__status {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 11px;
@@ -78,6 +126,16 @@
 .supplier-orders-card__status.is-awaiting {
   background: #eeeaff;
   color: #5140bd;
+}
+
+.supplier-orders-card__status.is-paid {
+  background: #e6f7f1;
+  color: #136f53;
+}
+
+.supplier-orders-card__status.is-unpaid {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .supplier-orders-card__status.is-default {

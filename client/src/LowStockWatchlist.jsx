@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './AnalyzeStates.css';
 import './LowStockWatchlist.css';
 
@@ -5,6 +6,8 @@ function LowStockWatchlist({
   title = 'Low-stock watchlist',
   subtitle = 'Ask an admin to review these low-stock items.',
   items = [],
+  actionLabel = '',
+  actionTo = '',
   loading = false,
   error = '',
   onRetry,
@@ -12,8 +15,16 @@ function LowStockWatchlist({
   return (
     <article className="watchlist-card" aria-busy={loading}>
       <div className="watchlist-card__header">
-        <h2 className="watchlist-card__title">{title}</h2>
-        <p className="watchlist-card__subtitle">{subtitle}</p>
+        <div>
+          <h2 className="watchlist-card__title">{title}</h2>
+          <p className="watchlist-card__subtitle">{subtitle}</p>
+        </div>
+
+        {actionLabel && actionTo && (
+          <Link className="watchlist-card__action" to={actionTo}>
+            {actionLabel}
+          </Link>
+        )}
       </div>
 
       {loading ? (

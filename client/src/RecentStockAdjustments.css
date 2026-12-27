@@ -1,0 +1,208 @@
+.stock-adjustments-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e2f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(33, 26, 69, 0.04);
+}
+
+.stock-adjustments-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stock-adjustments-card__title {
+  margin: 0 0 4px;
+  color: #211a45;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.stock-adjustments-card__subtitle {
+  margin: 0;
+  color: #7a7591;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stock-adjustments-card__action {
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid #ddd9ea;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(33, 26, 69, 0.04);
+  color: #211a45;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stock-adjustments-card__action:hover {
+  background: #f5f3ff;
+  border-color: #c8c1e4;
+}
+
+.stock-adjustments-card__action:focus-visible {
+  outline: 2px solid #5140bd;
+  outline-offset: 2px;
+}
+
+.stock-adjustments-card__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stock-adjustments-card__table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.stock-adjustments-card__table thead th {
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid #efedf6;
+  color: #7a7591;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__table tbody td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid #efedf6;
+  color: #211a45;
+  vertical-align: middle;
+}
+
+.stock-adjustments-card__table tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.stock-adjustments-card__table th:last-child,
+.stock-adjustments-card__table td:last-child {
+  padding-right: 0;
+}
+
+.stock-adjustments-card__table .is-numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__date {
+  color: #66617e;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__medicine-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stock-adjustments-card__medicine {
+  color: #211a45;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__sku {
+  color: #7a7591;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__change {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__change.is-positive {
+  background: #e6f7f1;
+  color: #136f53;
+}
+
+.stock-adjustments-card__change.is-negative {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.stock-adjustments-card__change.is-neutral {
+  background: #f1f0f5;
+  color: #66617e;
+}
+
+.stock-adjustments-card__reason {
+  color: #211a45;
+}
+
+.stock-adjustments-card__admin {
+  color: #66617e;
+  white-space: nowrap;
+}
+
+.stock-adjustments-card__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.stock-adjustments-card__skeleton-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.6fr auto 1.4fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.stock-adjustments-card__skeleton-cell {
+  width: 80%;
+  height: 14px;
+}
+
+.stock-adjustments-card__skeleton-pill {
+  width: 52px;
+  height: 22px;
+}
+
+@media (max-width: 640px) {
+  .stock-adjustments-card {
+    padding: 18px 16px;
+  }
+
+  .stock-adjustments-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

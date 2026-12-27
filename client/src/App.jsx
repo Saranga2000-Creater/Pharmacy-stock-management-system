@@ -1,13 +1,9 @@
-
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-// Existing Admin Dashboard sidebar.
-import AdminDashoard from './adminDashoard.jsx';
+// Shared fixed-sidebar layout for Admin and Cashier workspaces.
+import WorkspaceLayout from './WorkspaceLayout.jsx';
 
-// Existing Cashier Dashboard sidebar.
-import ClientDashoard from './clientDashoard.jsx';
-
-// Your completed admin pages.
+// Admin pages.
 import UpdateInventory from './UpdateInventory.jsx';
 import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
@@ -22,89 +18,28 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Admin workspace routes */}
+        <Route element={<WorkspaceLayout workspace="admin" />}>
+          <Route path="/admin/update" element={<UpdateInventory />} />
+          <Route path="/admin/selling-prices" element={<SellingPrices />} />
+          <Route path="/admin/settings" element={<Settings />} />
+          <Route path="/admin/add-products" element={<AddProducts />} />
+          <Route path="/admin/analyze" element={<AdminAnalyze />} />
+        </Route>
 
-        {/* Admin Update Inventory page */}
-        <Route
-          path="/admin/update"
-          element={
-            <>
-              <AdminDashoard />
-              <UpdateInventory />
-            </>
-          }
-        />
-
-        {/* Admin Selling Prices page */}
-        <Route
-          path="/admin/selling-prices"
-          element={
-            <>
-              <AdminDashoard />
-              <SellingPrices />
-            </>
-          }
-        />
-
-        {/* Admin Settings page */}
-        <Route
-          path="/admin/settings"
-          element={
-            <>
-              <AdminDashoard />
-              <Settings />
-            </>
-          }
-        />
-
-        {/* Admin Add Products page */}
-        <Route
-          path="/admin/add-products"
-          element={
-            <>
-              <AdminDashoard />
-              <AddProducts />
-            </>
-          }
-        />
-
-        {/* Admin Analyze page */}
-        <Route
-          path="/admin/analyze"
-          element={
-            <>
-              <AdminDashoard />
-              <AdminAnalyze />
-            </>
-          }
-        />
+        {/* Cashier workspace routes */}
+        <Route element={<WorkspaceLayout workspace="cashier" />}>
+          <Route path="/cashier/analyze" element={<Analyze />} />
+        </Route>
 
         {/* Redirect the home page to Update Inventory */}
-        <Route
-          path="/"
-          element={<Navigate to="/admin/update" replace />}
-        />
-
-        {/* Cashier Analyze page */}
-        <Route
-          path="/cashier/analyze"
-          element={
-            <>
-              <ClientDashoard />
-              <Analyze />
-            </>
-          }
-        />
+        <Route path="/" element={<Navigate to="/admin/update" replace />} />
 
         {/* Redirect unknown URLs */}
-        <Route
-          path="*"
-          element={<Navigate to="/admin/update" replace />}
-        />
-
+        <Route path="*" element={<Navigate to="/admin/update" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
-// Export the App component.
 export default App;
