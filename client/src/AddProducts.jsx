@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './AddProducts.css'
+import { UNIT_OPTIONS } from './unitOptions.js'
 
 const CATEGORIES_API = 'http://localhost:8080/api/inventory/categories'
 const SUPPLIERS_API = 'http://localhost:8080/api/suppliers'
@@ -447,13 +448,11 @@ function AddProducts() {
                   required
                 >
                   <option value="">Select base unit</option>
-                  {['Tablet', 'Capsule', 'Bottle', 'Vial', 'Sachet', 'Tube'].map(
-                    (unit) => (
-                      <option key={unit} value={unit}>
-                        {unit}
-                      </option>
-                    )
-                  )}
+                  {UNIT_OPTIONS.map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
                 </select>
               </label>
 
