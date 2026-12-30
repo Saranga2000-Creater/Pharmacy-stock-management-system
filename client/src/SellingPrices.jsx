@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import './SellingPrices.css';
+import { UNIT_OPTIONS } from './unitOptions.js';
 
 // Backend API addresses.
 const MEDICINES_API = 'http://localhost:8080/api/medicines';
@@ -58,6 +59,9 @@ function SellingPrices() {
           // Selects the first product automatically.
           if (data.length > 0) {
             setSelectedProduct(data[0]);
+            setSellingType(
+              UNIT_OPTIONS.includes(data[0].unit) ? data[0].unit : 'Pill'
+            );
           }
         }
       } catch (err) {
@@ -153,7 +157,9 @@ function SellingPrices() {
   // Selects a product and clears previous form values.
   function handleProductSelect(product) {
     setSelectedProduct(product);
-    setSellingType('Card');
+    setSellingType(
+      UNIT_OPTIONS.includes(product.unit) ? product.unit : 'Pill'
+    );
     setUnitsPerSale('1');
     setSellingUnits([]);
     setPrice('');
@@ -399,11 +405,11 @@ function SellingPrices() {
                       setPrice(existingUnit ? String(existingUnit.price) : '');
                     }}
                   >
-                    <option value="Pill">Pill</option>
-                    <option value="Card">Card</option>
-                    <option value="Box">Box</option>
-                    <option value="Bottle">Bottle</option>
-                    <option value="Pack">Pack</option>
+                    {UNIT_OPTIONS.map((unit) => (
+                      <option key={unit} value={unit}>
+                        {unit}
+                      </option>
+                    ))}
                   </select>
                 </label>
 
