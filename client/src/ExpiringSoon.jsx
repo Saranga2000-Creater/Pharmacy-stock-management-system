@@ -1,41 +1,6 @@
 import './AnalyzeStates.css';
 import './ExpiringSoon.css';
-
-function getExpiryMeta(daysLeft) {
-  if (daysLeft < 0) {
-    const overdueDays = Math.abs(daysLeft);
-    return {
-      label: `Expired ${overdueDays} ${overdueDays === 1 ? 'day' : 'days'} ago`,
-      className: 'is-expired',
-    };
-  }
-
-  if (daysLeft === 0) {
-    return {
-      label: 'Expires today',
-      className: 'is-urgent',
-    };
-  }
-
-  if (daysLeft <= 30) {
-    return {
-      label: `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left`,
-      className: 'is-urgent',
-    };
-  }
-
-  if (daysLeft <= 60) {
-    return {
-      label: `${daysLeft} days left`,
-      className: 'is-warning',
-    };
-  }
-
-  return {
-    label: `${daysLeft} days left`,
-    className: 'is-upcoming',
-  };
-}
+import ExpiryBadge from './ExpiryBadge.jsx';
 
 function ExpiringSoon({
   title = 'Expiring soon',
@@ -84,26 +49,20 @@ function ExpiringSoon({
         <p className="analyze-card-empty">No batches expiring soon</p>
       ) : (
         <ul className="expiring-card__list">
-          {visibleBatches.map((batch) => {
-            const { label, className } = getExpiryMeta(batch.daysLeft);
-
-            return (
-              <li key={batch.id} className="expiring-card__row">
-                <div className="expiring-card__info">
-                  <span className="expiring-card__name">
-                    {batch.medicineName}
-                  </span>
-                  <span className="expiring-card__batch">
-                    Batch {batch.batchNumber}
-                  </span>
-                </div>
-
-                <span className={`expiring-card__badge ${className}`}>
-                  {label}
+          {visibleBatches.map((batch) => (
+            <li key={batch.id} className="expiring-card__row">
+              <div className="expiring-card__info">
+                <span className="expiring-card__name">
+                  {batch.medicineName}
                 </span>
-              </li>
-            );
-          })}
+                <span className="expiring-card__batch">
+                  Batch {batch.batchNumber}
+                </span>
+              </div>
+
+              <ExpiryBadge daysLeft={batch.daysLeft} />
+            </li>
+          ))}
         </ul>
       )}
     </article>

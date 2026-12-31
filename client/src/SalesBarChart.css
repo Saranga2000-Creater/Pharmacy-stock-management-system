@@ -20,6 +20,44 @@
   margin-bottom: 16px;
 }
 
+.sales-chart-card__header-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.sales-chart-card__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sales-chart-card__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #66617e;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.sales-chart-card__legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.sales-chart-card__legend-swatch.is-primary {
+  background: #5140bd;
+}
+
+.sales-chart-card__legend-swatch.is-secondary {
+  background: #d6d3e1;
+}
+
 .sales-chart-card__title {
   margin: 0 0 4px;
   color: #211a45;
@@ -145,8 +183,13 @@
   transition: opacity 140ms ease;
 }
 
-.sales-chart-card__bar.is-peak {
+.sales-chart-card__bar.is-peak,
+.sales-chart-card__bar.is-primary-series {
   fill: #5140bd;
+}
+
+.sales-chart-card__bar.is-secondary-series {
+  fill: #d6d3e1;
 }
 
 .sales-chart-card__bar-group:hover .sales-chart-card__bar {
@@ -159,9 +202,15 @@
   font-weight: 600;
 }
 
-.sales-chart-card__value-label.is-peak {
+.sales-chart-card__value-label.is-peak,
+.sales-chart-card__value-label.is-primary-series {
   fill: #3e2f9c;
   font-weight: 700;
+}
+
+.sales-chart-card__value-label.is-secondary-series {
+  fill: #66617e;
+  font-weight: 600;
 }
 
 .sales-chart-card__day-label {

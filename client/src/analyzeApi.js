@@ -5,6 +5,16 @@ import {
   expiringBatches,
   recentSupplierOrders,
 } from './analyzeMockData.js';
+import {
+  getAdminAnalyzeStats,
+  getAdminRevenueVsCost,
+  getAdminSalesByCashier,
+  adminLowStockItems,
+  adminRecentSupplierOrders,
+  adminExpiryTrackerBatches,
+  adminRecentStockAdjustments,
+  adminUnpaidInvoices,
+} from './adminAnalyzeMockData.js';
 
 const MOCK_DELAY_MS = 450;
 
@@ -89,5 +99,32 @@ export async function fetchCashierReport(days = 7) {
     lowStockItems,
     expiringBatches,
     recentSupplierOrders,
+  };
+}
+
+// Fetches admin analytics report data.
+// Replace the mock delay below with:
+//   const response = await fetch(`/api/reports/admin?days=${encodeURIComponent(days)}`);
+//   if (!response.ok) {
+//     throw new Error('Unable to load admin analytics report.');
+//   }
+//   return response.json();
+export async function fetchAdminReport(days = 7) {
+  const safeDays = [7, 14, 30].includes(Number(days)) ? Number(days) : 7;
+
+  await new Promise((resolve) => {
+    setTimeout(resolve, MOCK_DELAY_MS);
+  });
+
+  return {
+    days: safeDays,
+    stats: getAdminAnalyzeStats(safeDays),
+    revenueVsCost: getAdminRevenueVsCost(safeDays),
+    salesByCashier: getAdminSalesByCashier(safeDays),
+    lowStockItems: adminLowStockItems,
+    recentSupplierOrders: adminRecentSupplierOrders,
+    expiryBatches: adminExpiryTrackerBatches,
+    stockAdjustments: adminRecentStockAdjustments,
+    unpaidInvoices: adminUnpaidInvoices,
   };
 }

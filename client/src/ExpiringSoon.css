@@ -64,36 +64,6 @@
   line-height: 1.4;
 }
 
-.expiring-card__badge {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.expiring-card__badge.is-expired {
-  background: #fee2e2;
-  color: #b91c1c;
-}
-
-.expiring-card__badge.is-urgent {
-  background: #ffedd5;
-  color: #c2410c;
-}
-
-.expiring-card__badge.is-warning {
-  background: #fef3c7;
-  color: #a16207;
-}
-
-.expiring-card__badge.is-upcoming {
-  background: #f1f0f5;
-  color: #66617e;
-}
-
 .expiring-card__skeleton-info {
   flex: 1;
   gap: 6px;

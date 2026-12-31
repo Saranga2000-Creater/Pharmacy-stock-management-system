@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { NavLink } from 'react-router-dom'
 import './adminDashoard.css'
 
@@ -96,6 +97,12 @@ function AdminDashoard() {
       </NavLink>
     </aside>
   )
+=======
+import { WorkspaceSidebar } from './WorkspaceLayout.jsx';
+
+function AdminDashoard() {
+  return <WorkspaceSidebar workspace="admin" />;
+>>>>>>> 18de113b1a71933532ac8e59ddd90eed6e4420da
 }
 
-export default AdminDashoard
+export default AdminDashoard;
