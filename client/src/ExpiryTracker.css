@@ -1,0 +1,205 @@
+.expiry-tracker-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e2f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(33, 26, 69, 0.04);
+}
+
+.expiry-tracker-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.expiry-tracker-card__title {
+  margin: 0 0 4px;
+  color: #211a45;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.expiry-tracker-card__subtitle {
+  margin: 0;
+  color: #7a7591;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.expiry-tracker-card__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.expiry-tracker-card__tab {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #ddd9ea;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #66617e;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.expiry-tracker-card__tab:hover {
+  background: #f5f3ff;
+  border-color: #c8c1e4;
+  color: #211a45;
+}
+
+.expiry-tracker-card__tab.is-active {
+  background: #5140bd;
+  border-color: #5140bd;
+  color: #ffffff;
+}
+
+.expiry-tracker-card__tab:focus-visible {
+  outline: 2px solid #5140bd;
+  outline-offset: 2px;
+}
+
+.expiry-tracker-card__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #efedf6;
+  border-radius: 10px;
+  background: #f7f7fb;
+}
+
+.expiry-tracker-card__summary-label {
+  color: #66617e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.expiry-tracker-card__summary-value {
+  color: #211a45;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.expiry-tracker-card__summary-count {
+  margin-left: auto;
+  color: #7a7591;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.expiry-tracker-card__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.expiry-tracker-card__table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.expiry-tracker-card__table thead th {
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid #efedf6;
+  color: #7a7591;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.expiry-tracker-card__table tbody td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid #efedf6;
+  color: #211a45;
+  vertical-align: middle;
+}
+
+.expiry-tracker-card__table tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.expiry-tracker-card__table th:last-child,
+.expiry-tracker-card__table td:last-child {
+  padding-right: 0;
+}
+
+.expiry-tracker-card__table .is-numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.expiry-tracker-card__medicine {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.expiry-tracker-card__batch,
+.expiry-tracker-card__date {
+  color: #66617e;
+  white-space: nowrap;
+}
+
+.expiry-tracker-card__risk {
+  font-weight: 700;
+}
+
+.expiry-tracker-card__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.expiry-tracker-card__skeleton-row {
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.expiry-tracker-card__skeleton-cell {
+  width: 80%;
+  height: 14px;
+}
+
+.expiry-tracker-card__skeleton-badge {
+  width: 84px;
+  height: 22px;
+}
+
+@media (max-width: 640px) {
+  .expiry-tracker-card {
+    padding: 18px 16px;
+  }
+
+  .expiry-tracker-card__summary-count {
+    margin-left: 0;
+    width: 100%;
+  }
+}

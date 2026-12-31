@@ -1,7 +1,15 @@
 import './AnalyzeStates.css';
 import './StatCard.css';
 
-function StatCard({ label, value, subtitle, loading = false, error = '', onRetry }) {
+function StatCard({
+  label,
+  value,
+  subtitle,
+  tone = 'default',
+  loading = false,
+  error = '',
+  onRetry,
+}) {
   if (loading) {
     return (
       <article className="stat-card" aria-busy="true" aria-label="Loading metric">
@@ -40,7 +48,17 @@ function StatCard({ label, value, subtitle, loading = false, error = '', onRetry
       {isEmpty ? (
         <p className="stat-card__empty">No data</p>
       ) : (
-        <p className="stat-card__value">{value}</p>
+        <p
+          className={`stat-card__value${
+            tone === 'positive'
+              ? ' stat-card__value--positive'
+              : tone === 'negative'
+                ? ' stat-card__value--negative'
+                : ''
+          }`}
+        >
+          {value}
+        </p>
       )}
       {subtitle && <p className="stat-card__subtitle">{subtitle}</p>}
     </article>

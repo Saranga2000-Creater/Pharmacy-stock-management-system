@@ -25,6 +25,14 @@
   line-height: 1.2;
 }
 
+.stat-card__value--positive {
+  color: #136f53;
+}
+
+.stat-card__value--negative {
+  color: #b91c1c;
+}
+
 .stat-card__subtitle {
   margin: 0;
   color: #7a7591;

@@ -13,6 +13,9 @@
 
 /* Top navigation bar */
 .analyze-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   box-sizing: border-box;
   display: flex;
   min-height: 68px;

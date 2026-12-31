@@ -1,0 +1,90 @@
+/* Admin Analyze layout matching Cashier Analyze spacing, tokens, and responsiveness */
+.admin-analyze-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-analyze-actions .sales-chart-card__range-control {
+  min-height: 40px;
+}
+
+.admin-analyze-actions .sales-chart-card__range-select {
+  min-height: 38px;
+}
+
+/* Six stat cards: 3x2 desktop, 2x3 tablet, 1x6 phone */
+.admin-analyze-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Full-width stacked sections */
+.admin-analyze-chart-section,
+.admin-analyze-paired-grid,
+.admin-analyze-section {
+  margin-top: 20px;
+}
+
+/* Balanced paired row: Sales by cashier + Low-stock watchlist */
+.admin-analyze-paired-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.admin-analyze-paired-grid > .cashier-sales-card,
+.admin-analyze-paired-grid > .watchlist-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.admin-analyze-chart-section .sales-chart-card__chart-wrap,
+.admin-analyze-chart-section .sales-chart-card__skeleton {
+  flex: none;
+  height: 340px;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .admin-analyze-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-analyze-paired-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-analyze-chart-section .sales-chart-card__chart-wrap,
+  .admin-analyze-chart-section .sales-chart-card__skeleton {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-analyze-actions {
+    width: 100%;
+  }
+
+  .admin-analyze-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-analyze-chart-section,
+  .admin-analyze-paired-grid,
+  .admin-analyze-section {
+    margin-top: 16px;
+    gap: 16px;
+  }
+
+  .admin-analyze-chart-section .sales-chart-card__chart-wrap,
+  .admin-analyze-chart-section .sales-chart-card__skeleton {
+    height: 260px;
+  }
+}
