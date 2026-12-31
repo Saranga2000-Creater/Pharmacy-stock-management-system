@@ -11,7 +11,6 @@ import ClientDashoard from './clientDashoard.jsx';
 import UpdateInventory from './UpdateInventory.jsx';
 import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
-import AddProducts from './AddProducts.jsx';
 
 // Cashier pages.
 import Analyze from './Analyze.jsx';
@@ -51,17 +50,6 @@ function App() {
             <>
               <AdminDashoard />
               <Settings />
-            </>
-          }
-        />
-
-        {/* Admin Add Products page */}
-        <Route
-          path="/admin/add-products"
-          element={
-            <>
-              <AdminDashoard />
-              <AddProducts />
             </>
           }
         />

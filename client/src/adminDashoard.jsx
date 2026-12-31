@@ -32,17 +32,6 @@ const navigationItems = [
       </>
     ),
   },
-  {
-    id: 'add-products',
-    label: 'Add Products',
-    to: '/admin/add-products',
-    icon: (
-      <>
-        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-        <path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9M8 5.2l8 4.5" />
-      </>
-    ),
-  },
 ]
 
 function AdminDashoard() {
@@ -50,7 +39,7 @@ function AdminDashoard() {
     <aside className="admin-sidebar" aria-label="Admin navigation">
       <NavLink
         className="admin-sidebar__brand"
-        to="/admin/add-products"
+        to="/admin/update"
         aria-label="PharmaCare home"
       >
         <span className="admin-sidebar__brand-mark" aria-hidden="true">
