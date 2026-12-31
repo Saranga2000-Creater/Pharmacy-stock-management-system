@@ -4,6 +4,17 @@ import './WorkspaceLayout.css';
 
 const ADMIN_NAV_ITEMS = [
   {
+    id: 'add-products',
+    label: 'Add Products',
+    to: '/admin/add-products',
+    icon: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M12 7v10M7 12h10" />
+      </>
+    ),
+  },
+  {
     id: 'selling-prices',
     label: 'Selling Prices',
     to: '/admin/selling-prices',

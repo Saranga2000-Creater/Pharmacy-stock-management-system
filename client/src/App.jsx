@@ -8,6 +8,7 @@ import UpdateInventory from './UpdateInventory.jsx';
 import SellingPrices from './SellingPrices.jsx';
 import Settings from './Settings.jsx';
 import AdminAnalyze from './AdminAnalyze.jsx';
+import AddProducts from './AddProducts.jsx';
 
 // Cashier pages.
 import Analyze from './Analyze.jsx';
@@ -20,6 +21,7 @@ function App() {
         {/* Admin workspace routes */}
         <Route element={<WorkspaceLayout workspace="admin" />}>
           <Route path="/admin/update" element={<UpdateInventory />} />
+          <Route path="/admin/add-products" element={<AddProducts />} />
           <Route path="/admin/selling-prices" element={<SellingPrices />} />
           <Route path="/admin/settings" element={<Settings />} />
           <Route path="/admin/analyze" element={<AdminAnalyze />} />
