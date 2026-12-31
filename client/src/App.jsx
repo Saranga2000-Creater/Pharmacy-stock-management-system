@@ -14,6 +14,7 @@ import Settings from './Settings.jsx';
 
 // Cashier pages.
 import Analyze from './Analyze.jsx';
+import Catalog from './Catalog.jsx';
 
 // Main application component.
 function App() {
@@ -67,6 +68,17 @@ function App() {
             <>
               <ClientDashoard />
               <Analyze />
+            </>
+          }
+        />
+
+        {/* Cashier Catalog page */}
+        <Route
+          path="/cashier/catalog"
+          element={
+            <>
+              <ClientDashoard />
+              <Catalog />
             </>
           }
         />
