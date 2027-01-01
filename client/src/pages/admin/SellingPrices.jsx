@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import './SellingPrices.css';
-import { UNIT_OPTIONS } from './unitOptions.js';
+import { UNIT_OPTIONS } from '../../constants/unitOptions.js';
 
 // Backend API addresses.
 const MEDICINES_API = 'http://localhost:8080/api/medicines';

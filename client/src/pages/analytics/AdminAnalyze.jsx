@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import './AnalyzeStates.css';
+import '../../components/analytics/AnalyzeStates.css';
 import './Analyze.css';
-import './SalesBarChart.css';
+import '../../components/analytics/SalesBarChart.css';
 import './AdminAnalyze.css';
-import StatCard from './StatCard.jsx';
-import SalesBarChart from './SalesBarChart.jsx';
-import SalesByCashier from './SalesByCashier.jsx';
-import LowStockWatchlist from './LowStockWatchlist.jsx';
-import RecentSupplierOrders from './RecentSupplierOrders.jsx';
-import ExpiryTracker from './ExpiryTracker.jsx';
-import RecentStockAdjustments from './RecentStockAdjustments.jsx';
-import UnpaidSupplierInvoices from './UnpaidSupplierInvoices.jsx';
-import { fetchAdminReport } from './analyzeApi.js';
-import { downloadAdminAnalyzeReportCsv } from './exportAnalyzeCsv.js';
+import StatCard from '../../components/analytics/StatCard.jsx';
+import SalesBarChart from '../../components/analytics/SalesBarChart.jsx';
+import SalesByCashier from '../../components/analytics/SalesByCashier.jsx';
+import LowStockWatchlist from '../../components/analytics/LowStockWatchlist.jsx';
+import RecentSupplierOrders from '../../components/analytics/RecentSupplierOrders.jsx';
+import ExpiryTracker from '../../components/analytics/ExpiryTracker.jsx';
+import RecentStockAdjustments from '../../components/analytics/RecentStockAdjustments.jsx';
+import UnpaidSupplierInvoices from '../../components/analytics/UnpaidSupplierInvoices.jsx';
+import { fetchAdminReport } from '../../features/analytics/analyzeApi.js';
+import { downloadAdminAnalyzeReportCsv } from '../../features/analytics/exportAnalyzeCsv.js';
 
 const RANGE_OPTIONS = [7, 14, 30];
 const SKELETON_STAT_IDS = [

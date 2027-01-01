@@ -137,8 +137,7 @@
 .workspace-sidebar__toggle:focus-visible,
 .workspace-sidebar__close:focus-visible,
 .workspace-sidebar__link:focus-visible,
-.workspace-sidebar__sign-out:focus-visible,
-.workspace-sidebar__brand:focus-visible {
+.workspace-sidebar__sign-out:focus-visible {
   outline: 2px solid #a4ead8;
   outline-offset: 2px;
 }

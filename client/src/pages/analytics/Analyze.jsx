@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import './AnalyzeStates.css';
+import '../../components/analytics/AnalyzeStates.css';
 import './Analyze.css';
-import StatCard from './StatCard.jsx';
-import SalesBarChart from './SalesBarChart.jsx';
-import LowStockWatchlist from './LowStockWatchlist.jsx';
-import ExpiringSoon from './ExpiringSoon.jsx';
-import RecentSupplierOrders from './RecentSupplierOrders.jsx';
-import { fetchCashierReport } from './analyzeApi.js';
-import { downloadAnalyzeReportCsv } from './exportAnalyzeCsv.js';
+import StatCard from '../../components/analytics/StatCard.jsx';
+import SalesBarChart from '../../components/analytics/SalesBarChart.jsx';
+import LowStockWatchlist from '../../components/analytics/LowStockWatchlist.jsx';
+import ExpiringSoon from '../../components/analytics/ExpiringSoon.jsx';
+import RecentSupplierOrders from '../../components/analytics/RecentSupplierOrders.jsx';
+import { fetchCashierReport } from '../../features/analytics/analyzeApi.js';
+import { downloadAnalyzeReportCsv } from '../../features/analytics/exportAnalyzeCsv.js';
 
 const SKELETON_STAT_IDS = ['stat-1', 'stat-2', 'stat-3', 'stat-4'];
 const MAX_EXPIRING_ITEMS = 5;

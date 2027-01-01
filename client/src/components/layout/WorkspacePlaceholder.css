@@ -1,0 +1,65 @@
+.workspace-placeholder {
+  min-height: 100%;
+  color: #211a45;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.workspace-placeholder__topbar {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 32px;
+  border-bottom: 1px solid #e8e7ef;
+  background: #fff;
+}
+
+.workspace-placeholder__topbar p {
+  margin: 0;
+  color: #5d5872;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workspace-placeholder__content {
+  max-width: 760px;
+  padding: 48px 32px;
+}
+
+.workspace-placeholder__eyebrow {
+  color: #716b8c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.workspace-placeholder__content h1 {
+  margin: 10px 0;
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+.workspace-placeholder__content > p {
+  margin: 0;
+  color: #69657a;
+  line-height: 1.6;
+}
+
+.workspace-placeholder__notice {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid #e4e1ee;
+  border-radius: 10px;
+  background: #fff;
+  color: #514b69;
+}
+
+@media (max-width: 640px) {
+  .workspace-placeholder__topbar {
+    min-height: 56px;
+    padding: 0 20px;
+  }
+
+  .workspace-placeholder__content {
+    padding: 32px 20px;
+  }
+}

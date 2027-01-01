@@ -94,17 +94,6 @@ const CASHIER_NAV_ITEMS = [
     ),
   },
   {
-    id: 'supply',
-    label: 'Supply',
-    to: '/cashier/supply',
-    icon: (
-      <>
-        <path d="m12 3 9 4.5v9L12 21l-9-4.5v-9L12 3Z" />
-        <path d="m3.5 7.7 8.5 4.5 8.5-4.5M12 12.2V21" />
-      </>
-    ),
-  },
-  {
     id: 'analyze',
     label: 'Analyze',
     to: '/cashier/analyze',
@@ -120,26 +109,21 @@ const WORKSPACE_CONFIG = {
   admin: {
     ariaLabel: 'Admin navigation',
     sectionLabel: 'Admin workspace',
-    brandTo: '/admin/update',
     drawerId: 'admin-sidebar-drawer',
     items: ADMIN_NAV_ITEMS,
   },
   cashier: {
     ariaLabel: 'Cashier navigation',
     sectionLabel: 'Cashier workspace',
-    brandTo: '/cashier/catalog',
     drawerId: 'cashier-sidebar-drawer',
     items: CASHIER_NAV_ITEMS,
   },
 };
 
-function BrandLink({ to, onClick }) {
+function BrandMark() {
   return (
-    <NavLink
+    <div
       className="workspace-sidebar__brand"
-      to={to}
-      aria-label="PharmaCare home"
-      onClick={onClick}
     >
       <span className="workspace-sidebar__brand-mark" aria-hidden="true">
         +
@@ -148,7 +132,7 @@ function BrandLink({ to, onClick }) {
         PharmaCare
         <span className="workspace-sidebar__brand-caption">PHARMACY</span>
       </span>
-    </NavLink>
+    </div>
   );
 }
 
@@ -164,7 +148,7 @@ export function WorkspaceSidebar({
     <>
       {/* Compact mobile/tablet bar with hamburger toggle */}
       <div className="workspace-mobile-bar">
-        <BrandLink to={config.brandTo} onClick={onCloseMenu} />
+        <BrandMark />
 
         <button
           type="button"
@@ -210,7 +194,7 @@ export function WorkspaceSidebar({
         aria-label={config.ariaLabel}
       >
         <div className="workspace-sidebar__header">
-          <BrandLink to={config.brandTo} onClick={onCloseMenu} />
+          <BrandMark />
 
           <button
             type="button"

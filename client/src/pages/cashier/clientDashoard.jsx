@@ -1,4 +1,4 @@
-import { WorkspaceSidebar } from './WorkspaceLayout.jsx';
+import { WorkspaceSidebar } from '../../components/layout/WorkspaceLayout.jsx';
 
 function ClientDashoard() {
   return <WorkspaceSidebar workspace="cashier" />;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './AddProducts.css'
-import { UNIT_OPTIONS } from './unitOptions.js'
+import { UNIT_OPTIONS } from '../../constants/unitOptions.js'
 
 const CATEGORIES_API = 'http://localhost:8080/api/inventory/categories'
 const SUPPLIERS_API = 'http://localhost:8080/api/suppliers'
