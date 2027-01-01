@@ -23,6 +23,18 @@ const ADMIN_NAV_ITEMS = [
     ),
   },
   {
+    id: 'supply',
+    label: 'Supply',
+    to: '/admin/supply',
+    icon: (
+      <>
+        <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
+        <circle cx="7.5" cy="19" r="1.5" />
+        <circle cx="17.5" cy="19" r="1.5" />
+      </>
+    ),
+  },
+  {
     id: 'update',
     label: 'Update',
     to: '/admin/update',

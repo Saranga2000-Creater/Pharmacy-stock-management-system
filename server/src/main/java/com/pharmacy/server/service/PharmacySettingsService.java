@@ -41,6 +41,12 @@ public class PharmacySettingsService {
         existingSettings.setDefaultWorkspace(updatedSettings.getDefaultWorkspace());
         existingSettings.setTimeZone(updatedSettings.getTimeZone());
         existingSettings.setLowStockAlerts(updatedSettings.getLowStockAlerts());
+        if (updatedSettings.getExpiryAlertsEnabled() != null) {
+            existingSettings.setExpiryAlertsEnabled(updatedSettings.getExpiryAlertsEnabled());
+        }
+        if (updatedSettings.getExpiryAlertDays() != null) {
+            existingSettings.setExpiryAlertDays(updatedSettings.getExpiryAlertDays());
+        }
         existingSettings.setSupplierOrderUpdates(updatedSettings.getSupplierOrderUpdates());
 
         return settingsRepository.save(existingSettings);

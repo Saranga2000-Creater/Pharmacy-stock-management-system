@@ -50,6 +50,12 @@ public class PharmacySettings {
     @Column(name = "low_stock_alerts", nullable = false)
     private Boolean lowStockAlerts = true;
 
+    @Column(name = "expiry_alerts_enabled", nullable = false)
+    private Boolean expiryAlertsEnabled = true;
+
+    @Column(name = "expiry_alert_days", nullable = false)
+    private Integer expiryAlertDays = 30;
+
     @Column(name = "supplier_order_updates", nullable = false)
     private Boolean supplierOrderUpdates = true;
 
@@ -112,6 +118,12 @@ public class PharmacySettings {
 
     public Boolean getLowStockAlerts() { return lowStockAlerts; }
     public void setLowStockAlerts(Boolean lowStockAlerts) { this.lowStockAlerts = lowStockAlerts; }
+
+    public Boolean getExpiryAlertsEnabled() { return expiryAlertsEnabled; }
+    public void setExpiryAlertsEnabled(Boolean expiryAlertsEnabled) { this.expiryAlertsEnabled = expiryAlertsEnabled; }
+
+    public Integer getExpiryAlertDays() { return expiryAlertDays; }
+    public void setExpiryAlertDays(Integer expiryAlertDays) { this.expiryAlertDays = expiryAlertDays; }
 
     public Boolean getSupplierOrderUpdates() { return supplierOrderUpdates; }
     public void setSupplierOrderUpdates(Boolean supplierOrderUpdates) { this.supplierOrderUpdates = supplierOrderUpdates; }

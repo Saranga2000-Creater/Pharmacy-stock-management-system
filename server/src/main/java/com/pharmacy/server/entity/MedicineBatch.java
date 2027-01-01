@@ -6,6 +6,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Index;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -22,7 +23,13 @@ import java.time.LocalDateTime;
 @Entity
 
 // Connects this class to the medicine_batches table.
-@Table(name = "medicine_batches")
+@Table(
+        name = "medicine_batches",
+        indexes = {
+                @Index(name = "idx_batches_expiry_quantity", columnList = "expiry_date, quantity_available"),
+                @Index(name = "idx_batches_medicine_expiry", columnList = "medicine_id, expiry_date")
+        }
+)
 public class MedicineBatch {
 
     // Defines the primary key.
@@ -66,6 +73,10 @@ public class MedicineBatch {
     @ManyToOne(optional = false)
     @JoinColumn(name = "medicine_id", nullable = false)
     private Medicine medicine;
+
+    @ManyToOne
+    @JoinColumn(name = "supply_id")
+    private Supply supply;
 
     // Stores when the batch record was created.
     @Column(name = "created_at", nullable = false)
@@ -191,6 +202,14 @@ public class MedicineBatch {
     // Updates the related medicine.
     public void setMedicine(Medicine medicine) {
         this.medicine = medicine;
+    }
+
+    public Supply getSupply() {
+        return supply;
+    }
+
+    public void setSupply(Supply supply) {
+        this.supply = supply;
     }
 
     // Returns the creation timestamp.

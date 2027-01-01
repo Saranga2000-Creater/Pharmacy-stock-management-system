@@ -2,6 +2,7 @@
 package com.pharmacy.server.controller;
 
 // Imports the inventory response object.
+import com.pharmacy.server.dto.ExpiryAlertResponse;
 import com.pharmacy.server.dto.InventoryItemResponse;
 
 // Imports the category entity.
@@ -60,6 +61,11 @@ public class CatalogController {
 
         // Returns the inventory list with HTTP 200.
         return ResponseEntity.ok(inventory);
+    }
+
+    @GetMapping("/expiry-alerts")
+    public ResponseEntity<List<ExpiryAlertResponse>> getExpiryAlerts() {
+        return ResponseEntity.ok(catalogService.getExpiryAlerts());
     }
 
     // Returns all available categories for the React dropdown.

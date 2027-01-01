@@ -10,6 +10,7 @@ import SellingPrices from '../pages/admin/SellingPrices.jsx';
 import Settings from '../pages/admin/Settings.jsx';
 import AdminAnalyze from '../pages/analytics/AdminAnalyze.jsx';
 import AddProducts from '../pages/admin/AddProducts.jsx';
+import Supply from '../pages/admin/Supply.jsx';
 
 // Cashier pages.
 import Analyze from '../pages/analytics/Analyze.jsx';
@@ -32,6 +33,7 @@ function App() {
           <Route path="/admin/update" element={<UpdateInventory />} />
           <Route path="/admin/add-products" element={<AddProducts />} />
           <Route path="/admin/selling-prices" element={<SellingPrices />} />
+          <Route path="/admin/supply" element={<Supply />} />
           <Route path="/admin/settings" element={<Settings />} />
           <Route path="/admin/analyze" element={<AdminAnalyze />} />
         </Route>

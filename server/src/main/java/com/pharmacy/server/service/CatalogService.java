@@ -2,6 +2,7 @@
 package com.pharmacy.server.service;
 
 // Imports the inventory response object.
+import com.pharmacy.server.dto.ExpiryAlertResponse;
 import com.pharmacy.server.dto.InventoryItemResponse;
 
 // Imports the entities used by the inventory module.
@@ -9,12 +10,14 @@ import com.pharmacy.server.entity.Category;
 import com.pharmacy.server.entity.Medicine;
 import com.pharmacy.server.entity.MedicineBatch;
 import com.pharmacy.server.entity.MovementType;
+import com.pharmacy.server.entity.PharmacySettings;
 import com.pharmacy.server.entity.StockMovement;
 
 // Imports the repositories used to access the database.
 import com.pharmacy.server.repository.CategoryRepository;
 import com.pharmacy.server.repository.MedicineBatchRepository;
 import com.pharmacy.server.repository.MedicineRepository;
+import com.pharmacy.server.repository.PharmacySettingsRepository;
 import com.pharmacy.server.repository.StockMovementRepository;
 
 // Imports Spring service and transaction support.
@@ -23,6 +26,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 // Imports Java classes for calculations and searching.
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,6 +44,8 @@ public class CatalogService {
     // Stores the category repository.
     private final CategoryRepository categoryRepository;
 
+    private final PharmacySettingsRepository settingsRepository;
+
     // Stores the stock movement repository.
     private final StockMovementRepository movementRepository;
 
@@ -47,11 +54,13 @@ public class CatalogService {
             MedicineRepository medicineRepository,
             MedicineBatchRepository batchRepository,
             CategoryRepository categoryRepository,
+            PharmacySettingsRepository settingsRepository,
             StockMovementRepository movementRepository) {
 
         this.medicineRepository = medicineRepository;
         this.batchRepository = batchRepository;
         this.categoryRepository = categoryRepository;
+        this.settingsRepository = settingsRepository;
         this.movementRepository = movementRepository;
     }
 
@@ -130,9 +139,14 @@ public class CatalogService {
     // Converts a Medicine entity into the response sent to React.
     private InventoryItemResponse convertToResponse(Medicine medicine) {
 
-        // Loads all batches belonging to this medicine.
+        // Only current, unexpired stock is available for sale.
         List<MedicineBatch> batches =
-                batchRepository.findByMedicineId(medicine.getId());
+                batchRepository
+                        .findByMedicineIdAndQuantityAvailableGreaterThanAndExpiryDateGreaterThanEqual(
+                                medicine.getId(),
+                                0,
+                                LocalDate.now()
+                        );
 
         // Starts the total stock calculation at zero.
         int totalStock = 0;
@@ -185,6 +199,51 @@ public class CatalogService {
                 categoryName,
                 status
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<ExpiryAlertResponse> getExpiryAlerts() {
+        PharmacySettings settings = settingsRepository.findFirstByOrderByIdAsc()
+                .orElseGet(PharmacySettings::new);
+
+        if (!Boolean.TRUE.equals(settings.getExpiryAlertsEnabled())) {
+            return List.of();
+        }
+
+        Integer alertDays = settings.getExpiryAlertDays();
+        if (alertDays == null || alertDays < 0) {
+            throw new IllegalStateException(
+                    "Expiry alert days must be zero or greater."
+            );
+        }
+
+        LocalDate today = LocalDate.now();
+        LocalDate alertThrough = today.plusDays(alertDays);
+        List<MedicineBatch> batches =
+                batchRepository
+                        .findByQuantityAvailableGreaterThanAndExpiryDateLessThanEqualOrderByExpiryDateAsc(
+                                0,
+                                alertThrough
+                        );
+
+        return batches.stream()
+                .map(batch -> {
+                    long daysLeft = ChronoUnit.DAYS.between(
+                            today,
+                            batch.getExpiryDate()
+                    );
+                    return new ExpiryAlertResponse(
+                            batch.getId(),
+                            batch.getMedicine().getId(),
+                            batch.getMedicine().getName(),
+                            batch.getBatchNumber(),
+                            batch.getExpiryDate(),
+                            batch.getQuantityAvailable(),
+                            daysLeft,
+                            daysLeft < 0 ? "EXPIRED" : "EXPIRING_SOON"
+                    );
+                })
+                .toList();
     }
 
     // Updates the reorder point of a medicine.

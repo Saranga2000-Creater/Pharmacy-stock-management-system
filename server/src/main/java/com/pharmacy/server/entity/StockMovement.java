@@ -9,6 +9,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
@@ -22,7 +23,10 @@ import java.time.LocalDateTime;
 @Entity
 
 // Connects this class to the existing stock_movements table.
-@Table(name = "stock_movements")
+@Table(
+        name = "stock_movements",
+        indexes = @Index(name = "idx_stock_movements_batch_created", columnList = "batch_id, created_at")
+)
 public class StockMovement {
 
     // Defines the primary key.
@@ -57,10 +61,18 @@ public class StockMovement {
     @JoinColumn(name = "batch_id", nullable = false)
     private MedicineBatch batch;
 
-    // Stores the ID of the user who performed the movement.
-    // A User entity is not required for our assigned modules.
+    // Stores the foreign key of the user who performed the movement.
     @Column(name = "performed_by", nullable = false)
     private Long performedById;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(
+            name = "performed_by",
+            nullable = false,
+            insertable = false,
+            updatable = false
+    )
+    private User performedBy;
 
     // Stores when the movement record was created.
     @Column(name = "created_at", nullable = false)
@@ -161,6 +173,10 @@ public class StockMovement {
     // Updates the ID of the user who performed the movement.
     public void setPerformedById(Long performedById) {
         this.performedById = performedById;
+    }
+
+    public User getPerformedBy() {
+        return performedBy;
     }
 
     // Returns the creation timestamp.
